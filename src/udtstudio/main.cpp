@@ -22,6 +22,7 @@
 #include <QFile>
 #include <QLibraryInfo>
 #include <QLoggingCategory>
+#include <QOpenGLWidget>
 #include <QSettings>
 #include <QTextStream>
 #include <QTranslator>
@@ -66,6 +67,8 @@ int main(int argc, char *argv[])
     QLoggingCategory::setFilterRules(filter);
 
     MainWindow w;
+    QOpenGLWidget gl(&w);
+    gl.setGeometry(0, 0, 0, 0);
     // apply dark style
     QFile f(":qdarkstyle/style.qss");
     if (f.exists())
