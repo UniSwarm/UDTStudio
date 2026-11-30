@@ -190,7 +190,7 @@ void DataLoggerSingleton::stopAll()
 DataLoggerWidget *DataLoggerSingleton::createNewLoggerWindow()
 {
     DataLogger *dataLogger = new DataLogger();
-    DataLoggerWidget *dataLoggerWidget = new DataLoggerWidget(dataLogger);
+    DataLoggerWidget *dataLoggerWidget = new DataLoggerWidget(dataLogger, Qt::Vertical);
     dataLoggerWidget->managerWidget()->setAutoStart(true);
     dataLoggerWidget->setTitle(tr("Logger window %1").arg(_loggerWindowCount++));
 

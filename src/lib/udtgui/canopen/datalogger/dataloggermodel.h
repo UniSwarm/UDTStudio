@@ -46,6 +46,8 @@ public:
         Value,
         Min,
         Max,
+        Mean,
+        PeakToPeak,
         ColumnCount
     };
 

@@ -96,7 +96,7 @@ void DataLoggerModel::updateDlData(int id)
 void DataLoggerModel::updateDlValue(int id)
 {
     QModelIndex modelIndexTL = index(id, Value, QModelIndex());
-    QModelIndex modelIndexBR = index(id, Max, QModelIndex());
+    QModelIndex modelIndexBR = index(id, ColumnCount - 1, QModelIndex());
     if (modelIndexTL.isValid() && modelIndexBR.isValid())
     {
         emit dataChanged(modelIndexTL, modelIndexBR);
@@ -152,6 +152,10 @@ QVariant DataLoggerModel::headerData(int section, Qt::Orientation orientation, i
                     return QVariant(tr("Min"));
                 case Max:
                     return QVariant(tr("Max"));
+                case Mean:
+                    return QVariant(tr("Mean"));
+                case PeakToPeak:
+                    return QVariant(tr("PeakToPeak"));
             }
             break;
     }
@@ -201,6 +205,12 @@ QVariant DataLoggerModel::data(const QModelIndex &index, int role) const
                 case Max:
                     return dlData->isEmpty() ? QVariant("-") : QVariant(QString::number(dlData->max()) + dlData->unit());
 
+                case Mean:
+                    return dlData->isEmpty() ? QVariant("-") : QVariant(QString::number(dlData->mean()) + dlData->unit());
+
+                case PeakToPeak:
+                    return dlData->isEmpty() ? QVariant("-") : QVariant(QString::number(dlData->peakToPeak()) + dlData->unit());
+
                 default:
                     return QVariant();
             }
@@ -216,6 +226,8 @@ QVariant DataLoggerModel::data(const QModelIndex &index, int role) const
                 case Value:
                 case Min:
                 case Max:
+                case Mean:
+                case PeakToPeak:
                     return QVariant(Qt::AlignRight | Qt::AlignVCenter);
 
                 default:
