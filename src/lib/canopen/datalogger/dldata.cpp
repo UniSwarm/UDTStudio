@@ -48,7 +48,7 @@ DLData::DLData(const NodeObjectId &objectId)
         }
     }
 
-    resetMinMax();
+    clear();
 }
 
 const NodeObjectId &DLData::objectId() const
@@ -212,12 +212,14 @@ void DLData::appendData(qreal value, const QDateTime &dateTime)
 
     _min = qMin(_min, value);
     _max = qMax(_max, value);
+    _sum += value;
 }
 
 void DLData::clear()
 {
     _values.clear();
     _times.clear();
+    _sum = 0;
     resetMinMax();
 }
 
@@ -240,6 +242,20 @@ void DLData::resetMinMax()
 {
     _min = std::numeric_limits<int>::max();
     _max = std::numeric_limits<int>::min();
+}
+
+qreal DLData::mean() const
+{
+    if (_values.isEmpty())
+    {
+        return 0;
+    }
+    return _sum / _values.count();
+}
+
+qreal DLData::peakToPeak() const
+{
+    return _max - _min;
 }
 
 bool DLData::isQ1516() const

@@ -66,6 +66,8 @@ public:
     qreal min() const;
     qreal max() const;
     void resetMinMax();
+    qreal mean() const;
+    qreal peakToPeak() const;
 
     bool isQ1516() const;
     void setQ1516(bool q1516);
@@ -97,6 +99,7 @@ protected:
 
     qreal _min;
     qreal _max;
+    qreal _sum;
 
     bool _q1516;
     QString _unit;
