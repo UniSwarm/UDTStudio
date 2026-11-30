@@ -21,6 +21,7 @@
 #include <QApplication>
 #include <QFile>
 #include <QLibraryInfo>
+#include <QLoggingCategory>
 #include <QSettings>
 #include <QTextStream>
 #include <QTranslator>
@@ -51,6 +52,18 @@ int main(int argc, char *argv[])
     {
         QApplication::installTranslator(&udtstudioTranslator);
     }
+
+    QString filter;
+    QTextStream stream(&filter);
+    stream << "qt.qpa.xcb.warning=false\n";
+    stream << "qt.qpa.mime.warning=false\n";
+    stream << "qt.qpa.wayland.warning=false\n";
+    stream << "qt.qpa.wayland.*.warning=false\n";
+    stream << "qt.svg.warning=false\n";
+    stream << "qt.xkb.compose.warning=false\n";
+    stream << "kf.*.warning=false\n";
+    stream.flush();
+    QLoggingCategory::setFilterRules(filter);
 
     MainWindow w;
     // apply dark style
